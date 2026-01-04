@@ -1,0 +1,20 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up() {
+        Schema::create('products', function (Blueprint $table) {
+            $table->id();
+            $table->string('name');
+            $table->string('sku')->unique(); // Barcode
+            $table->decimal('price', 10, 2); // Selling Price
+            $table->decimal('cost_price', 10, 2); // Buying Price (For Profit calc)
+            $table->timestamps();
+            // NOTE: No 'quantity' column here! We calculate it dynamically.
+        });
+    }
+};
